@@ -12,10 +12,10 @@ class Solution(object):
         """
         if head == None or head.next == None:
             return False
-        visited = set()
-        while head.next != None:
-            visited.add(head)
-            if head.next in visited:
+        s, f = head, head.next
+        while f and f.next:
+            s = s.next
+            f = f.next.next
+            if s == f:
                 return True
-            head = head.next
         return False
